@@ -1,7 +1,6 @@
 (()=>{
  const modal=$('#booking'),form=$('#appointment'),fields=form.elements;
  const visit=$('#visit'),contact=$('#contact-info'),title=$('#book-title'),next=$('#advance'),back=$('#back'),error=$('#book-error');
- fields.service.innerHTML=f.elements.service.innerHTML;
  const pacific=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}).format(new Date());
  let step=0,busy=false,id;
  const when=()=>new Date(fields.day.value+'T'+fields.time.value+'Z').toLocaleString('en-US',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' PT';

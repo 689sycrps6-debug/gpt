@@ -9,7 +9,7 @@
 <link rel="preload" href="photos/48.webp" as="image"><link rel="stylesheet" href="style.css?v=9">
 <script defer src="app.js?v=9"></script>
 <link rel="stylesheet" href="booking.css">
-<script defer src="booking.js?v=8"></script>
+<script defer src="booking.js?v=10"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -55,9 +55,9 @@
 <figure><blockquote>“My headlights look like new again!”</blockquote><figcaption>Michael Whitmore</figcaption></figure>
 </div><p class="source">Excerpts from <a data-maps>Google Maps</a> · December 2026</p></div></section>
 <section class="wrap block faq" id="faq"><div><h2>FAQ</h2><a href="tel:+13608526024" class="phone"><svg class="icon"><use href="#phone"/></svg>(360) 852-6024</a></div>
-<div><details><summary>Where do you offer mobile detailing?</summary><p>We serve the Vancouver, WA and Portland, OR areas. Include your ZIP code in your quote request so we can confirm service at your location.</p></details>
+<div><details><summary>Where do you offer mobile detailing?</summary><p>We serve the Vancouver, WA and Portland, OR areas. Include your ZIP code in your booking request so we can confirm service at your location.</p></details>
 <details><summary>What do I need to provide?</summary><p>Please have water, an electrical outlet and room to work around the vehicle. Let us know about any parking restrictions before scheduling.</p></details>
-<details><summary>Should I choose paint correction or a coating?</summary><p>Paint correction reduces visible swirls and light scratches. Ceramic coating adds a protective layer that makes washing easier. If you’re unsure, tell us about the paint in your quote request.</p></details>
+<details><summary>Should I choose paint correction or a coating?</summary><p>Paint correction reduces visible swirls and light scratches. Ceramic coating adds a protective layer that makes washing easier. If you’re unsure, tell us about the paint in your booking request.</p></details>
 <details><summary>How do I get a price?</summary><p><button class="inline" data-book aria-haspopup="dialog">Request an appointment</button> with your vehicle, service and any specific concerns. Pricing depends on the vehicle and its condition.</p></details></div></section>
 <div class="wrap closeout"><h2>Ready for a detail?</h2><div class="actions"><button class="btn" data-book aria-haspopup="dialog">Book online</button></div></div>
 </main>
@@ -70,7 +70,7 @@
  <form id="appointment" method="dialog">
   <fieldset id="visit">
    <legend>Choose a preferred start time. DaytonDetails will need to confirm availability.</legend>
-   <label>Service<select name="service" required></select></label>
+   <label>Service<select name="service" required><option>Full detail</option><option>Interior detail</option><option>Exterior detail</option><option>Paint correction</option><option>Ceramic coating</option><option>Help me choose</option></select></label>
    <label>Vehicle<input name="vehicle" required maxlength="90" pattern=".*\S.*" placeholder="2024 Honda Civic"></label>
    <div class="pair">
     <label>Preferred date<input name="day" type="date" required></label>
