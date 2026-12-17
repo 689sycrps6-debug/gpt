@@ -7,7 +7,9 @@
 <meta name="description" content="Mobile auto detailing in Vancouver, WA and Portland, OR. Explore interior and exterior detailing, paint correction and ceramic coatings.">
 <link rel="preload" href="fonts/1.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="photos/48.webp" as="image"><link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=7"></script>
+<link rel="stylesheet" href="booking.css">
+<script defer src="booking.js?v=7"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -24,7 +26,7 @@
 <header id="top"><div class="wrap bar">
 <a href="#top" class="brand" aria-label="DaytonDetails home"><svg><use href="#dd"/></svg>Dayton<span>Details</span></a>
 <nav id="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
-<div class="contact"><a class="phone" href="tel:+13608526024"><svg class="icon"><use href="#phone"/></svg>(360) 852-6024</a><a class="btn small" data-book>Book now</a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg class="icon"><path d="M2 7h20M2 16h20"/></svg></button></div>
+<div class="contact"><a class="phone" href="tel:+13608526024"><svg class="icon"><use href="#phone"/></svg>(360) 852-6024</a><button class="btn small" data-book aria-haspopup="dialog">Book now</button><button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><svg class="icon"><path d="M2 7h20M2 16h20"/></svg></button></div>
 </div></header>
 <main>
 <section class="hero" aria-label="Mobile auto detailing">
@@ -33,7 +35,7 @@
 <div class="copy"><div class="location"><svg class="icon"><use href="#pin"/></svg>Vancouver, WA <i></i> Portland, OR</div>
 <h1>Mobile auto<br><span>detailing</span></h1>
 <p>Interior cleaning, paint correction and ceramic coatings at your door.</p>
-<div class="actions"><a class="btn" data-book><svg class="icon"><use href="#calendar"/></svg>Book online</a><button class="btn outline" data-quote><svg class="icon"><use href="#chat"/></svg>Get a quote</button></div>
+<div class="actions"><button class="btn" data-book aria-haspopup="dialog"><svg class="icon"><use href="#calendar"/></svg>Book online</button><button class="btn outline" data-quote><svg class="icon"><use href="#chat"/></svg>Get a quote</button></div>
 <a href="#reviews" class="rating"><svg><use href="#google"/></svg><strong>5.0</strong><span class="stars" aria-label="5 stars"></span><span>29 Google reviews</span></a></div>
 <div class="controls" aria-label="Featured photos"><div id="bars"></div><button class="circle prev" aria-label="Previous featured photo"><svg class="icon"><use href="#chev"/></svg></button><button class="circle next" aria-label="Next featured photo"><svg class="icon"><use href="#chev"/></svg></button></div>
 </div></section>
@@ -56,10 +58,10 @@
 <div><details><summary>Where do you offer mobile detailing?</summary><p>We serve the Vancouver, WA and Portland, OR areas. Include your ZIP code in your quote request so we can confirm service at your location.</p></details>
 <details><summary>What do I need to provide?</summary><p>Please have water, an electrical outlet and room to work around the vehicle. Let us know about any parking restrictions before scheduling.</p></details>
 <details><summary>Should I choose paint correction or a coating?</summary><p>Paint correction reduces visible swirls and light scratches. Ceramic coating adds a protective layer that makes washing easier. If you’re unsure, tell us about the paint in your quote request.</p></details>
-<details><summary>How do I get a price?</summary><p><a data-book>Browse booking options</a> or <button class="inline" data-quote>prepare a quote request</button> with your vehicle, service and any specific concerns. Pricing depends on the vehicle and its condition.</p></details></div></section>
-<div class="wrap closeout"><h2>Ready for a detail?</h2><div class="actions"><a class="btn" data-book>Book online</a><button class="btn outline" data-quote>Get a quote</button></div></div>
+<details><summary>How do I get a price?</summary><p><button class="inline" data-book aria-haspopup="dialog">Request an appointment</button> or <button class="inline" data-quote>prepare a quote request</button> with your vehicle, service and any specific concerns. Pricing depends on the vehicle and its condition.</p></details></div></section>
+<div class="wrap closeout"><h2>Ready for a detail?</h2><div class="actions"><button class="btn" data-book aria-haspopup="dialog">Book online</button><button class="btn outline" data-quote>Get a quote</button></div></div>
 </main>
-<footer class="wrap"><a href="#top" class="brand"><svg><use href="#dd"/></svg>Dayton<span>Details</span></a><span>Unofficial website concept</span><a class="ig-link" href="https://www.instagram.com/daytondetails/" target="_blank" rel="noopener noreferrer" aria-label="@daytondetails on Instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>@daytondetails</a></footer>
+<footer class="wrap"><a href="#top" class="brand"><svg><use href="#dd"/></svg>Dayton<span>Details</span></a><span>Mobile detailing · Vancouver, WA &amp; Portland, OR</span><a class="ig-link" href="https://www.instagram.com/daytondetails/" target="_blank" rel="noopener noreferrer" aria-label="@daytondetails on Instagram"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg>@daytondetails</a></footer>
 <dialog id="photo" aria-label="Photo gallery"><button class="circle close" aria-label="Close gallery"><svg class="icon"><use href="#close"/></svg></button><div id="large"></div><div class="viewer"><button class="circle prev" aria-label="Previous photo"><svg class="icon"><use href="#chev"/></svg></button><span aria-live="polite"></span><button class="circle next" aria-label="Next photo"><svg class="icon"><use href="#chev"/></svg></button></div></dialog>
 <dialog id="quote" aria-labelledby="quote-title">
 <button class="circle close" aria-label="Close quote form"><svg class="icon"><use href="#close"/></svg></button>
@@ -73,5 +75,45 @@
 <button class="btn">Review request</button>
 </form>
 <div id="message" hidden><p>This is a preview. Opening your texting app will prepare a message to the real business at (360) 852-6024. Nothing is sent automatically.</p><textarea readonly aria-label="Quote request" rows="7"></textarea><div class="actions"><a class="btn" id="sms">Open texts</a><button id="copy" class="btn outline">Copy text</button></div><button class="inline" id="edit">Edit request</button></div>
+</dialog>
+<dialog id="booking" aria-labelledby="book-title">
+ <button type="button" class="circle close" aria-label="Close booking form"><svg class="icon"><use href="#close"/></svg></button>
+ <div class="step" id="progress"></div>
+ <h2 id="book-title" tabindex="-1">Request a detail</h2>
+ <form id="appointment" method="dialog">
+  <fieldset id="visit">
+   <legend>Choose a preferred start time. DaytonDetails will need to confirm availability.</legend>
+   <label>Service<select name="service" required></select></label>
+   <label>Vehicle<input name="vehicle" required maxlength="90" pattern=".*\S.*" placeholder="2024 Honda Civic"></label>
+   <div class="pair">
+    <label>Preferred date<input name="day" type="date" required></label>
+    <label>Start time (Pacific)<input name="time" type="time" required></label>
+   </div>
+   <label>Service location<input name="location" required maxlength="90" pattern=".*\S.*" placeholder="City or ZIP code" autocomplete="address-level2"></label>
+  </fieldset>
+  <fieldset id="contact-info" hidden disabled>
+   <legend>Please use sample contact details for this preview.</legend>
+   <label>Your name<input name="name" required maxlength="65" pattern=".*\S.*" autocomplete="name"></label>
+   <label>Phone number<input name="phone" required type="tel" maxlength="24" autocomplete="tel" placeholder="(360) 555-0123"></label>
+   <label>Notes (optional)<textarea name="notes" rows="3" maxlength="480" placeholder="Pet hair, paint concerns or parking details"></textarea></label>
+  </fieldset>
+  <div id="review" hidden>
+   <dl class="summary"></dl>
+   <p class="preview-note">Preview only. Please use sample information. This walkthrough won’t send your details or reserve a time.</p>
+  </div>
+  <input name="website" tabindex="-1" hidden autocomplete="off">
+  <p id="book-error" role="alert" hidden></p>
+  <div class="book-actions"><button type="button" class="btn outline" id="back">Back</button><button class="btn" id="advance">Continue</button></div>
+ </form>
+ <div id="saved" hidden>
+  <p>This is a sample receipt. No request was sent.</p>
+  <dl id="receipt">
+   <div><dt>Service</dt><dd id="service-summary"></dd></div>
+   <div><dt>Preferred time</dt><dd id="time-summary"></dd></div>
+   <div><dt>Sample reference</dt><dd id="ref-summary"></dd></div>
+  </dl>
+  <p class="preview-note">Preview only. No appointment has been booked.</p>
+  <button class="btn" id="done">Done</button>
+ </div>
 </dialog>
 </body></html>

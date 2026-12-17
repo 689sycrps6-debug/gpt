@@ -1,7 +1,6 @@
 const $=s=>document.querySelector(s), all=s=>document.querySelectorAll(s);
-const booking="https://app.urable.com/virtual-shop/fcSmhJ8TA0j3ECDbtTOX";
 const google="https://www.google.com/maps/place/DaytonDetails/@45.6277929,-122.5714591,10z/data=!4m8!3m7!1s0xaea656c90a96956b:0xcad16976dfcbb1cb!8m2!3d45.627793!4d-122.5714591!9m1!1b1!16s%2Fg%2F11x7k3fhfm?entry=ttu";
-all('[data-book],[data-maps]').forEach(a=>{a.href=a.hasAttribute('data-book')?booking:google;a.target='_blank';a.rel='noopener noreferrer'});
+all('[data-maps]').forEach(a=>{a.href=google;a.target='_blank';a.rel='noopener noreferrer'});
 all('.reviews figure').forEach(el=>el.insertAdjacentHTML('afterbegin','<span class="stars" aria-label="5 stars"></span>'));
 all('.stars').forEach(el=>el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 3.34 6.95 7.66 1.1-5.52 5.42L18.8 22 12 18.45 5.2 22l1.32-7.53L1 9.05l7.66-1.1Z"/></svg>'.repeat(5));
 const photos = {
@@ -9,9 +8,9 @@ const photos = {
 };
 // Limit the visible viewport to the vehicle, excluding social controls.
 function shot(id,center){
- const y=center?center-310-(id<46?356:374):0;
+ const y=center?center-310:id<46?356:374;
  const height=center?620:730;
- return `<svg class="shot" viewBox="0 ${y} 707 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${photos[id]}"><image width="707" height="${id<46?756:738}" href="photos/${id}.webp"/></svg>`
+ return `<svg class="shot" viewBox="0 ${y} 707 ${height}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${photos[id]}"><image width="707" height="1536" href="photos/${id}.webp"/></svg>`
 }
 let featured=[48,41,47,50],current=0;
 function feature(index){
