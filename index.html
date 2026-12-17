@@ -9,7 +9,7 @@
 <link rel="preload" href="photos/48.webp" as="image"><link rel="stylesheet" href="style.css">
 <script defer src="app.js?v=7"></script>
 <link rel="stylesheet" href="booking.css">
-<script defer src="booking.js?v=7"></script>
+<script defer src="booking.js?v=8"></script>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -99,18 +99,18 @@
   </fieldset>
   <div id="review" hidden>
    <dl class="summary"></dl>
-   <p class="preview-note">Preview only. Please use sample information. This walkthrough won’t send your details or reserve a time.</p>
+   <p class="preview-note">Preview only. Please use sample information. Your request will be saved for review without contacting DaytonDetails or reserving a time.</p>
   </div>
   <input name="website" tabindex="-1" hidden autocomplete="off">
   <p id="book-error" role="alert" hidden></p>
   <div class="book-actions"><button type="button" class="btn outline" id="back">Back</button><button class="btn" id="advance">Continue</button></div>
  </form>
  <div id="saved" hidden>
-  <p>This is a sample receipt. No request was sent.</p>
+  <p>Thank you for your request. Your preferred time is pending confirmation.</p>
   <dl id="receipt">
    <div><dt>Service</dt><dd id="service-summary"></dd></div>
    <div><dt>Preferred time</dt><dd id="time-summary"></dd></div>
-   <div><dt>Sample reference</dt><dd id="ref-summary"></dd></div>
+   <div><dt>Reference</dt><dd id="ref-summary"></dd></div>
   </dl>
   <p class="preview-note">Preview only. No appointment has been booked.</p>
   <button class="btn" id="done">Done</button>

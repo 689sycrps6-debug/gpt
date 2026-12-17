@@ -17,14 +17,14 @@
  }
  function show(n){
    step=n;
-   title.textContent=['Request a detail','Contact details','Review request','Preview complete'][n];
+   title.textContent=['Request a detail','Contact details','Review request','Request received'][n];
    $('#progress').textContent=n===3?'DaytonDetails':'Step '+(n+1)+' of 3';
    visit.hidden=visit.disabled=n!==0;
    contact.hidden=contact.disabled=n!==1;
    $('#review').hidden=n!==2;
    back.hidden=n===0;
    error.hidden=true;
-   next.textContent=['Continue','Review request','Preview receipt'][n]||'';
+   next.textContent=['Continue','Review request','Submit request'][n]||'';
    form.hidden=n===3;$('#saved').hidden=n!==3;
    if(n===2)review();
    title.focus({preventScroll:true});modal.scrollTop=0;
@@ -55,11 +55,24 @@
      show(2);return;
    }
    id??=crypto.randomUUID();
+   visit.disabled=contact.disabled=false;
+   const payload={...Object.fromEntries(new FormData(form)),id};
+   visit.disabled=contact.disabled=true;
+   next.disabled=back.disabled=busy=true;next.textContent='Saving…';error.hidden=true;
+   try{
+     const response=await fetch('https://daytondetails-demo-intake.cabledbobcat4.chatgpt.site/api/requests',{method:'POST',headers:{'Content-Type':'application/json','X-Dayton':'booking'},body:JSON.stringify(payload),signal:AbortSignal.timeout(18000)});
+     const result=await response.json();
+     if(!response.ok||result.id!==id){
+       error.textContent=result.error||'Unable to verify the request. Please retry.';error.hidden=false;return;
+     }
      $('#service-summary').textContent=fields.service.value;
      $('#time-summary').textContent=when();
      $('#ref-summary').textContent=id.slice(0,8).toUpperCase();
      
      show(3);form.reset();id=null;
+   }catch{
+     error.textContent='We couldn’t verify the save. Retry with the same details to avoid duplicates.';error.hidden=false;
+   }finally{next.disabled=back.disabled=busy=false;next.textContent='Submit request'}
  };
  fields.day.addEventListener('input',()=>fields.time.setCustomValidity(''));
 })();
