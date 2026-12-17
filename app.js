@@ -28,8 +28,8 @@ const services=[
  [49,731,'Paint correction','Polishing reduces swirls and light scratches so the paint reflects more light and looks clearer.'],
  [50,691,'Ceramic coating','A protective layer helps water bead up and makes dirt easier to rinse off between washes.']
 ];
-$('.services').innerHTML=services.map(([id,center,title,desc])=>`<article class="service"><div class="image">${shot(id,center)}</div><div class="info"><h3>${title}</h3><p>${desc}</p><button class="inline" data-quote="${title}" aria-label="Get a quote for ${title.toLowerCase()}">Get a quote</button></div></article>`).join('');
-const order=[47,43,49,44,50,42,51,41,48,46],photo=$('#photo'),quote=$('#quote');
+$('.services').innerHTML=services.map(([id,center,title,desc])=>`<article class="service"><div class="image">${shot(id,center)}</div><div class="info"><h3>${title}</h3><p>${desc}</p></div></article>`).join('');
+const order=[47,43,49,44,50,42,51,41,48,46],photo=$('#photo');
 let active=order,shown=0;
 function gallery(filter){
  active=order.filter(id=>filter==='All'||(id<46?'BMW':'Ferrari')===filter);
@@ -56,22 +56,6 @@ all('dialog').forEach(d=>{
  d.querySelector('.close').onclick=()=>d.close();
  d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}
 });
-const f=$('#request'),output=$('#message textarea');
-function edit(){f.hidden=false;$('#message').hidden=true;quote.scrollTop=0}
-all('[data-quote]').forEach(b=>b.onclick=()=>{
- edit();if(b.dataset.quote)f.elements.service.value=b.dataset.quote;
- quote.showModal();
-});
-f.onsubmit=e=>{
- e.preventDefault();
- const data=new FormData(f),notes=data.get('notes').trim();
- const message=`Hi DaytonDetails! I'm ${data.get('name').trim()}. Could I get a quote for my ${data.get('car').trim()}?\nService: ${data.get('service')}${notes?'\n'+notes:''}`;
- output.value=message;
- $('#sms').href='sms:+13608526024'+(/iPhone|iPad|iPod/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(message);
- f.hidden=true;$('#message').hidden=false;$('#copy').textContent='Copy text';$('#copy').focus();quote.scrollTop=0;
-};
-$('#edit').onclick=()=>{edit();f.elements.name.focus()};
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);$('#copy').textContent='Copied'}catch{output.focus();output.select();$('#copy').textContent='Text selected'}};
 const menu=$('#menu'),links=$('#links');
 function nav(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.innerHTML=open?'<svg class="icon"><use href="#close"/></svg>':'<svg class="icon"><path d="M2 7h20M2 16h20"/></svg>'}
 menu.onclick=()=>nav(!links.classList.contains('open'));
